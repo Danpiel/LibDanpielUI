@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LibDanpielUI · превью общего окна настроек</title>
+<!-- A picture of the shared settings window (/daddons) in LibDanpielUI 2.0's look: EllesmereUI's
+     palette (LibDanpielUI.lua's style table), square switches, one-pixel borders. Not the game:
+     sizes and colours follow the Lua, fonts are the browser's. -->
+<style>
+:root{color-scheme:dark;--accent:#dca77f;--win:rgba(17,15,12,.97);--text:rgba(255,255,255,.92);--dim:rgba(255,255,255,.53);--section:rgba(255,255,255,.41);--line:rgba(255,255,255,.06);--border:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2a2622 radial-gradient(ellipse at 30% 20%,#4a3d30,transparent 60%);font:13px/1.35 "Segoe UI",sans-serif;color:var(--text)}
+.window{display:grid;grid-template-columns:200px 636px;background:var(--win);border:1px solid var(--border);box-shadow:0 20px 60px #0009}
+nav{background:rgba(0,0,0,.2);border-right:1px solid var(--line);padding:20px 0 16px}
+.brand{padding:0 16px;color:var(--accent);font-size:15px}
+.cmd{padding:4px 16px 20px;color:var(--dim);font-size:11px}
+nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;height:32px;margin-bottom:2px;padding-left:14px;color:rgba(255,255,255,.62);position:relative}
+nav button:hover{background:rgba(255,255,255,.035);color:#fff}
+nav button.on{background:rgba(255,255,255,.06);color:#fff}
+nav button.on:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent)}
+.icon{width:18px;height:18px;background:#5b4a3a;border:1px solid #0008;flex:none}
+nav button:not(.on) .icon{filter:grayscale(1);opacity:.7}
+main{position:relative}
+header{height:58px;border-bottom:1px solid var(--line);padding:18px 18px 0 20px;display:flex;align-items:baseline;gap:10px}
+header h1{margin:0;font-size:18px;font-weight:400;color:#fff}
+header span{color:var(--dim);font-size:12px}
+.close{position:absolute;right:16px;top:12px;font-size:20px;color:rgba(255,255,255,.6);cursor:pointer}
+.close:hover{color:var(--accent)}
+.page{padding:14px 18px 18px}
+.section{height:32px;display:flex;align-items:flex-end;padding:0 2px 8px;border-bottom:1px solid var(--line);color:var(--section);font-size:12px;margin-top:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;padding:0 14px;background:rgba(0,0,0,.1);cursor:pointer}
+.row.even{background:rgba(0,0,0,.2)}
+.row:hover{box-shadow:inset 0 0 0 999px rgba(255,255,255,.035)}
+.toggle{width:36px;height:18px;background:rgba(68,68,68,.65);position:relative;flex:none;transition:background .075s}
+.toggle:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;background:rgba(255,255,255,.5);transition:left .075s,background .075s}
+.toggle.on{background:rgba(220,167,127,.75)}
+.toggle.on:after{left:20px;background:#fff}
+.choice{min-height:100px}
+.cards{display:flex;gap:10px}
+.card{width:124px;height:84px;background:rgba(11,10,8,.85);border:1px solid rgba(255,255,255,.06);padding:9px 10px 0;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(255,255,255,.45)}
+.card.on{border-color:rgba(220,167,127,.9)}
+.card canvas{width:104px;height:49px}
+.card b{font-weight:400;font-size:12px;text-align:center;margin-top:6px;color:var(--dim)}
+.card.on b{color:var(--accent)}
+.note{color:var(--dim);font-size:11px;padding:14px 14px 0}
+.dungeons{margin-top:6px;border:1px solid var(--border);background:var(--win);width:240px;padding:4px}
+.dungeons div{display:flex;justify-content:space-between;padding:4px 6px;min-height:26px;align-items:center}
+.dungeons .head{background:rgba(220,167,127,.14);color:var(--accent);min-height:24px}
+.dungeons .wing{padding-left:20px}
+.dungeons i{font-style:normal;color:#40ff40}
+.caption{color:#d9cbbd;font-size:12px;margin:22px 0 4px}
+</style>
+<div>
+<div class="window">
+	<nav>
+		<div class="brand">Настройки аддонов</div>
+		<div class="cmd">/daddons</div>
+		<button><span class="icon"></span>Макросы мыши</button>
+		<button><span class="icon"></span>Полёты</button>
+		<button><span class="icon"></span>Распыление</button>
+		<button class="on"><span class="icon"></span>Таблицы добычи</button>
+		<button><span class="icon"></span>Экипировка</button>
+		<button><span class="icon"></span>sFilter</button>
+	</nav>
+	<main>
+		<header><h1>Таблицы добычи</h1><span>1.4.0</span></header>
+		<span class="close">×</span>
+		<div class="page">
+			<div class="section">Общие</div>
+			<div class="row"><span>Кнопка у миникарты</span><span class="toggle on"></span></div>
+			<div class="row even"><span>Источники добычи в подсказках предметов</span><span class="toggle"></span></div>
+			<div class="row"><span>Строка игры «Цена продажи» в подсказках предметов</span><span class="toggle on"></span></div>
+			<div class="row even"><span>Открывать подземелье, в котором вы находитесь, на ближайшем боссе</span><span class="toggle on"></span></div>
+			<div class="section">Списки</div>
+			<div class="row choice"><span>Как показывать добычу, рецепты и избранное</span>
+				<span class="cards">
+					<span class="card on"><canvas id="table" width="104" height="49"></canvas><b>Таблица</b></span>
+					<span class="card"><canvas id="grid" width="104" height="49"></canvas><b>Сетка</b></span>
+				</span></div>
+			<div class="section">Задания</div>
+			<div class="row"><span>Задания другой фракции</span><span class="toggle"></span></div>
+			<div class="row even"><span>Задания других классов</span><span class="toggle"></span></div>
+			<div class="section">OpenMap</div>
+			<div class="row"><span>Таблица добычи во вкладке «Добыча» OpenMap</span><span class="toggle on"></span></div>
+			<div class="row even"><span>Добыча рядом с картами подземелий OpenMap</span><span class="toggle on"></span></div>
+			<div class="note">Добыча в WoW Forever: EG Link от Efficient Games (CC BY 4.0). Списки добычи и задания: AllTheThings (MIT). Карты: Blizzard, через OpenMap.</div>
+		</div>
+	</main>
+</div>
+<div class="caption">Список подземелий в окне добычи: крылья одного подземелья вместе, под его названием</div>
+<div class="dungeons">
+	<div>Гномреган <i>29–38</i></div>
+	<div class="head">Монастырь Алого ордена <i>30–46</i></div>
+	<div class="wing">Кладбище <i>30–38</i></div>
+	<div class="wing">Библиотека <i>33–41</i></div>
+	<div class="wing">Оружейная <i>36–44</i></div>
+	<div class="wing">Собор <i>38–46</i></div>
+	<div>Затонувший город <i>35–42</i></div>
+</div>
+</div>
+<script>
+// The previews UI:Choice draws (Browser.lua's DrawTable and DrawGrid), at the same sizes.
+const accent = "rgba(220,167,127,.75)";
+function bar(c, x, y, w, h, a, acc) { c.fillStyle = acc ? accent : `rgba(255,255,255,${a})`; c.fillRect(x, y, w, h); }
+const t = document.getElementById("table").getContext("2d"), W = 104;
+for (let i = 0; i < 4; i++) { const y = 2 + i * 12; bar(t, 0, y, 8, 8, .75, true); bar(t, 13, y + 2, W - 35, 4, .32); bar(t, W - 14, y + 2, 14, 4, .18); }
+const g = document.getElementById("grid").getContext("2d"), cell = Math.floor((W - 8) / 3);
+for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = c * (cell + 4), y = 2 + r * 16; bar(g, x, y, 8, 8, .75, true); bar(g, x + 11, y + 1, cell - 11, 3, .32); bar(g, x + 11, y + 6, Math.floor((cell - 11) * .6), 2, .18); }
+document.querySelectorAll(".toggle").forEach(el => el.parentElement.addEventListener("click", () => el.classList.toggle("on")));
+document.querySelectorAll(".card").forEach(el => el.addEventListener("click", () => { document.querySelectorAll(".card").forEach(c => c.classList.toggle("on", c === el)); }));
+document.querySelectorAll("nav button").forEach(el => el.addEventListener("click", () => { document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b === el)); document.querySelector("header h1").textContent = el.textContent; }));
+</script>

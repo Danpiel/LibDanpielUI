@@ -1,0 +1,50 @@
+# A version tag (v2.5), pushed by hand or by auto-release.yml through workflow_dispatch: checks that the
+# tag is 2.<MINOR> of LibDanpielUI.lua and that CHANGELOG.md has its section, runs the tests and
+# publishes a GitHub release with LibDanpielUI.lua, its notes that section.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version and take its release notes
+        run: |
+          version="2.$(sed -n 's/^local MINOR = \([0-9][0-9]*\)$/\1/p' LibDanpielUI.lua | head -n 1)"
+          if [[ $version == "2." ]]; then
+            echo "::error::LibDanpielUI.lua has no \"local MINOR = <n>\""
+            exit 1
+          fi
+          if [[ $GITHUB_REF_NAME != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match LibDanpielUI.lua's version $version"
+            exit 1
+          fi
+          tr -d '\r' < CHANGELOG.md | awk -v v="$version" '
+            /^## / { if (found) exit; found = ($2 == v); next }
+            found && (started || NF) { started = 1; print }
+          ' > RELEASE-NOTES.md
+          if ! grep -q '[^[:space:]]' RELEASE-NOTES.md; then
+            echo "::error::CHANGELOG.md has no notes under \"## $version\""
+            exit 1
+          fi
+
+      - name: Run the tests
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1
+          lua5.1 test.lua
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" LibDanpielUI.lua --title "${GITHUB_REF_NAME#v}" --notes-file RELEASE-NOTES.md
