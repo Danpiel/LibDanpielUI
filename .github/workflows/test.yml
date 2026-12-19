@@ -1,5 +1,6 @@
 # On every push and pull request: the Lua parses, test.lua passes, and every file has LF line endings
-# without a BOM.
+# without a BOM. test.lua runs the library with two addons that use it, dHideTaxiLeave and dDisenchant, over
+# dLootTable's stand-in of the game's API: they are checked out beside it, as in the WoW folder.
 name: Test
 
 on:
@@ -9,8 +10,19 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: LibDanpielUI
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: LibDanpielUI
+
+      - name: Check out the addons test.lua runs it with
+        run: |
+          for repo in dLootTable dHideTaxiLeave dDisenchant; do
+            git clone -q --depth 1 "https://github.com/Danpiel/$repo.git" "../$repo"
+          done
 
       - name: Lua
         run: |

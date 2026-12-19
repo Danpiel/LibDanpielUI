@@ -36,7 +36,8 @@ the same window.
 
 ## Tests and releases
 
-`lua5.1 test.lua` (CI: `.github/workflows/test.yml`). Versions are `2.<MINOR>`: when `MINOR` names a
+`lua5.1 test.lua`, beside dLootTable (its stand-in of the game's API), dHideTaxiLeave and dDisenchant as in the
+WoW folder (CI: `.github/workflows/test.yml` clones them). Versions are `2.<MINOR>`: when `MINOR` names a
 version without a tag and `CHANGELOG.md` has its section, `auto-release.yml` tags it and `release.yml`
 publishes `LibDanpielUI.lua` as a GitHub release.
 
