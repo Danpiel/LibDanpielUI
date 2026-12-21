@@ -2,6 +2,12 @@
 
 Versions are `2.<MINOR>`: the `MINOR` in `LibDanpielUI.lua`. The newest copy an addon loads runs.
 
+## 2.6
+
+- **The window has one size.** It no longer grows, shrinks or changes scale from page to page: every page
+  opens in the same 660 x 600 room. A page registered without `width` and `height` fills it, one with
+  them keeps its own size, and a larger one is scaled down into it.
+
 ## 2.5
 
 - **Renamed from LibForeverUI.** The file is `LibDanpielUI.lua`, the table `_G.LibDanpielUI_1`, an addon's

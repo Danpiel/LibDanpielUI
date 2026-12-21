@@ -8,6 +8,14 @@ C_AddOns.GetAddOnMetadata = function() return "1" end
 function UnitOnTaxi() return true end
 function GetBuildInfo() return "test", 1 end
 C_Timer.NewTicker = function() return {} end
+-- (the stand-in's frames have no scale of their own)
+local create = CreateFrame
+function CreateFrame(...)
+	local frame, scale = create(...), 1
+	function frame:SetScale(v) scale = v end
+	function frame:GetScale() return scale end
+	return frame
+end
 local leave = CreateFrame("Button", nil, UIParent)
 MainMenuBarVehicleLeaveButton = leave
 local alpha, mouse = 1, true
@@ -54,6 +62,19 @@ local rows = UI.frame.hosts.dDisenchant.rows
 rows[1]:Click()
 rows[2]:Click()
 assert(de.db.modifier == "CTRL" and not de.db.confirm)
+-- the window's size and scale stay as they are from page to page; a page too large for it is scaled down
+local W, H, S = UI.frame:GetWidth(), UI.frame:GetHeight(), UI.frame:GetScale()
+UI:Register("small", "Small", function() end, { width = 300, height = 100 })
+UI:Register("huge", "Huge", function() end, { width = 1320, height = 900 })
+for _, name in ipairs({ "dHideTaxiLeave", "small", "huge", "dDisenchant" }) do
+	UI:Menu(name)
+	assert(UI.active == name and UI.frame.hosts[name]:IsShown())
+	assert(UI.frame:GetWidth() == W and UI.frame:GetHeight() == H and UI.frame:GetScale() == S, name .. ": the window's size changed")
+end
+local hosts = UI.frame.hosts
+assert(hosts.dDisenchant:GetWidth() == 660 and hosts.dDisenchant:GetHeight() == 600, "a page without a size fills the room")
+assert(hosts.small:GetWidth() == 300 and hosts.small:GetScale() == 1, "a page's own size")
+assert(hosts.huge:GetScale() == .5, "a page too large scaled down")
 combat = true
 Mock.Run(UI.frame, "OnEvent", "PLAYER_REGEN_DISABLED")
 UI:Menu()
