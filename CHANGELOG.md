@@ -7,6 +7,10 @@ Versions are `2.<MINOR>`: the `MINOR` in `LibDanpielUI.lua`. The newest copy an 
 - **The window has one size.** It no longer grows, shrinks or changes scale from page to page: every page
   opens in the same 660 x 600 room. A page registered without `width` and `height` fills it, one with
   them keeps its own size, and a larger one is scaled down into it.
+- **The window remembers its place.** It opens where you left it, after `/reload` and on other
+  characters too. The addon's .toc needs `LibDanpielUIDB` in `## SavedVariables`.
+- **More languages.** `UI.Text(en, ru, de, fr)`: German and French besides Russian.
+- **`UI:Edit`**: a settings row with a text box.
 
 ## 2.5
 

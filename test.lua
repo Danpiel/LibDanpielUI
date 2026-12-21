@@ -62,6 +62,40 @@ local rows = UI.frame.hosts.dDisenchant.rows
 rows[1]:Click()
 rows[2]:Click()
 assert(de.db.modifier == "CTRL" and not de.db.confirm)
+-- a text box row: a click elsewhere saves, Escape takes back
+local typed = "one"
+local field = UI:Edit(UIParent, "Words", function() return typed end, function(v) typed = v end)
+assert(field.box:GetText() == "one")
+field.box:SetText("two")
+Mock.Run(field.box, "OnEditFocusLost")
+assert(typed == "two")
+field.box:SetText("three")
+Mock.Run(field.box, "OnEscapePressed")
+assert(field.box:GetText() == "two")
+-- the languages: one left out falls back to English
+assert(UI.Text("en", "ru", "de", "fr") == "ru" and UI.Text("en") == "en")
+-- the window's place: the newest of the addons' copies, kept at logout
+local function saves(db)
+	LibDanpielUIDB = db
+	Mock.Run(UI.events, "OnEvent", "ADDON_LOADED", "any")
+end
+saves({ at = 20, x = 100, y = 700 })
+saves({ at = 10, x = 5, y = 5 })
+saves(nil)
+saves({ at = "x", x = "broken" })
+Mock.Run(UI.events, "OnEvent", "PLAYER_LOGOUT")
+assert(LibDanpielUIDB.x == 100 and LibDanpielUIDB.y == 700, "the latest place wins")
+function UI.frame:GetLeft() return 40 end
+function UI.frame:GetTop() return 650 end
+Mock.Run(UI.frame, "OnDragStop")
+saves({ at = 20, x = 100, y = 700 })
+Mock.Run(UI.events, "OnEvent", "PLAYER_LOGOUT")
+assert(LibDanpielUIDB.x == 40 and LibDanpielUIDB.y == 650, "dragging it counts from then on")
+local before = UI.frame
+UI.frame = nil
+UI:Menu("dDisenchant")
+local point, _, _, px, py = UI.frame:GetPoint()
+assert(UI.frame ~= before and point == "TOPLEFT" and px == 40 and py == 650, "a new window opens there")
 -- the window's size and scale stay as they are from page to page; a page too large for it is scaled down
 local W, H, S = UI.frame:GetWidth(), UI.frame:GetHeight(), UI.frame:GetScale()
 UI:Register("small", "Small", function() end, { width = 300, height = 100 })

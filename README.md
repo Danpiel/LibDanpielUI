@@ -8,7 +8,8 @@ one-pixel borders). Each addon registers a page; its own command (`/dlt`, `/dmo`
 Used by [dLootTable](https://github.com/Danpiel/dLootTable),
 [dMouseOverCasts](https://github.com/Danpiel/dMouseOverCasts),
 [dOutfits](https://github.com/Danpiel/dOutfits), [dDisenchant](https://github.com/Danpiel/dDisenchant),
-[dHideTaxiLeave](https://github.com/Danpiel/dHideTaxiLeave) and [sFilter](https://github.com/Danpiel/sFilter).
+[dHideTaxiLeave](https://github.com/Danpiel/dHideTaxiLeave), [sFilter](https://github.com/Danpiel/sFilter),
+[ChainReactionCompanion](https://github.com/Danpiel/ChainReactionCompanion) and GearSetImprover Forever.
 
 ## Embedding
 
@@ -24,8 +25,10 @@ UI:Register("MyAddon", "My addon", function(host)
 end, { icon = "inv_misc_gear_01" })
 ```
 
+Add `LibDanpielUIDB` to the addon's `## SavedVariables`: the window then opens where the player left it.
+
 The API is listed at the top of [LibDanpielUI.lua](LibDanpielUI.lua): `Register`, `Menu`, `Section`,
-`Switch`, `Setting`, `Choice`, `Button`, `Tabs`, `Rows`, the colours in `UI.style` and `UI:Accent()`.
+`Switch`, `Setting`, `Edit`, `Choice`, `Button`, `Tabs`, `Rows`, `Text` (English, Russian, German, French), the colours in `UI.style` and `UI:Accent()`.
 Optional frame methods go through `UI.Try`, as the addons' test stand-ins don't know every one.
 
 `sync.py` copies `LibDanpielUI.lua` into the addons beside this folder (`python sync.py`;
