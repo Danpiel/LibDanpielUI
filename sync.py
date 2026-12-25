@@ -7,7 +7,7 @@ parser.add_argument("--check", action="store_true")
 args = parser.parse_args()
 source = Path(__file__).with_name("LibDanpielUI.lua")
 root = source.parent.parent
-addons = "dDisenchant dHideTaxiLeave dLootTable dMouseOverCasts dOutfits sFilter ChronicleCompanionForever".split()
+addons = "dDisenchant dHideTaxiLeave dKeep dLootTable dMouseOverCasts dOutfits sFilter ChronicleCompanionForever".split()
 targets = [root / name / source.name for name in addons]
 # GearSetImprover keeps every library in its Libs folder.
 targets.append(root / "GearSetImprover-Forever" / "Libs" / "LibDanpielUI" / source.name)

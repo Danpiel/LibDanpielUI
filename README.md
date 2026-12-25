@@ -8,7 +8,7 @@ one-pixel borders). Each addon registers a page; its own command (`/dlt`, `/dmo`
 Used by [dLootTable](https://github.com/Danpiel/dLootTable),
 [dMouseOverCasts](https://github.com/Danpiel/dMouseOverCasts),
 [dOutfits](https://github.com/Danpiel/dOutfits), [dDisenchant](https://github.com/Danpiel/dDisenchant),
-[dHideTaxiLeave](https://github.com/Danpiel/dHideTaxiLeave), [sFilter](https://github.com/Danpiel/sFilter),
+[dHideTaxiLeave](https://github.com/Danpiel/dHideTaxiLeave), dKeep, [sFilter](https://github.com/Danpiel/sFilter),
 [ChainReactionCompanion](https://github.com/Danpiel/ChainReactionCompanion) and GearSetImprover Forever.
 
 ## Embedding
