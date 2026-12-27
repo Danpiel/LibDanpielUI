@@ -3,12 +3,12 @@
 One settings window for Danpiel's World of Warcraft addons: `/daddons`, in
 [EllesmereUI](https://www.curseforge.com/wow/addons/ellesmereui)'s look (its palette, square switches,
 one-pixel borders). Each addon registers a page; its own command (`/dlt`, `/dmo`, `/dof`, `/dde`, `/dhtl`,
-`/dbt`, `/sf`) and the addon menu open the window at that page. In combat the window doesn't open.
+`/dct`, `/sf`) and the addon menu open the window at that page. In combat the window doesn't open.
 
 Used by [dLootTable](https://github.com/Danpiel/dLootTable),
 [dMouseOverCasts](https://github.com/Danpiel/dMouseOverCasts),
 [dOutfits](https://github.com/Danpiel/dOutfits), [dDisenchant](https://github.com/Danpiel/dDisenchant),
-[dHideTaxiLeave](https://github.com/Danpiel/dHideTaxiLeave), dBattleText, dKeep, [sFilter](https://github.com/Danpiel/sFilter),
+[dHideTaxiLeave](https://github.com/Danpiel/dHideTaxiLeave), [dCombatText](https://github.com/Danpiel/dCombatText), dKeep, [sFilter](https://github.com/Danpiel/sFilter),
 [ChainReactionCompanion](https://github.com/Danpiel/ChainReactionCompanion) and GearSetImprover Forever.
 
 ## Embedding
