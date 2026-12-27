@@ -2,6 +2,13 @@
 
 Versions are `2.<MINOR>`: the `MINOR` in `LibDanpielUI.lua`. The newest copy an addon loads runs.
 
+## 2.7
+
+- **Names in Russian on an English client.** The game's font file for western clients has no Cyrillic, so a
+  Russian name came out as a row of boxes. Texts now have a file for every alphabet, as the game's own do.
+- **`UI:Font`, `UI:FontObject` and `UI:FontLoads`** for the addons' own texts, edit boxes and button labels. A font
+  file the game has not read yet is asked for again, and the texts made meanwhile take it in place.
+
 ## 2.6
 
 - **The window has one size.** It no longer grows, shrinks or changes scale from page to page: every page

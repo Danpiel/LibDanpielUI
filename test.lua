@@ -115,3 +115,85 @@ UI:Menu()
 assert(not UI.frame:IsShown())
 assert(#Mock.errors == 0, Mock.errors[1])
 print("Shared menu, taxi, disenchant and combat: ok")
+
+-- The fonts on an English client: a family with a file per alphabet, as the game's own texts have, so a name in
+-- Russian is in a file that has its letters.
+do
+	local CYR, OWN, clock = "Fonts\\FRIZQT___CYR.TTF", "own.ttf", 100
+	local missing = { [OWN] = true }
+	Mock.locale, STANDARD_TEXT_FONT, EllesmereUI = "enUS", "Fonts\\FRIZQT__.TTF", nil
+	LibDanpielUI_1, LibForeverUI_1 = nil, nil
+	GetTime = function() return clock end
+	local function object(file, size, flags)
+		local o = { file = file, size = size, flags = flags }
+		function o:SetFont(f, s, fl)
+			if missing[f] then return false end
+			self.file, self.size, self.flags = f, s, fl
+			return true
+		end
+		function o:SetTextColor(...) self.color = { ... } end
+		return o
+	end
+	function CreateFontFamily(name, members)
+		assert(not _G[name], "a name of its own")
+		local family = object(members[1].file, members[1].height, members[1].flags)
+		family.members = {}
+		for _, m in ipairs(members) do
+			assert(m.file and not missing[m.file] and m.height and m.flags, "a member with a file the game has")
+			family.members[m.alphabet] = object(m.file, m.height, m.flags)
+		end
+		function family:GetFontObjectForAlphabet(alphabet) return self.members[alphabet] end
+		_G[name] = family
+		return family
+	end
+	-- (a text that keeps to a file of its own after SetFont, as the game's do)
+	local function text()
+		local fs = { color = { 1, .8, 0, 1 }, justify = "RIGHT", shadow = { 1, -1 } }
+		function fs:SetFont(f) if missing[f] then return false end self.pinned = f return true end
+		function fs:SetFontObject(o) self.object, self.color, self.justify, self.shadow = o, { 1, 1, 1, 1 }, "CENTER", { 0, 0 } end
+		function fs:GetFontObject() return self.object end
+		function fs:GetTextColor() return unpack(self.color) end
+		function fs:SetTextColor(...) self.color = { ... } end
+		function fs:GetJustifyH() return self.justify end
+		function fs:SetJustifyH(j) self.justify = j end
+		function fs:GetShadowOffset() return unpack(self.shadow) end
+		function fs:SetShadowOffset(...) self.shadow = { ... } end
+		return fs
+	end
+	function UIParent:CreateFontString() return text() end
+	local en = {}
+	load("LibDanpielUI.lua", "any", en)
+	local ui = en.DanpielUI
+	assert(ui ~= UI, "a library of its own for this client")
+	local fs = text()
+	assert(ui:Font(fs, 14) and not fs.pinned)
+	local m = fs.object.members
+	assert(m.roman.file == STANDARD_TEXT_FONT and m.russian.file == CYR and m.russian.size == 14, "Russian letters have their file")
+	assert(fs.color[2] == .8 and fs.justify == "RIGHT" and fs.shadow[1] == 1, "the text's colour, side and shadow stay")
+	local again = text()
+	ui:Font(again, 14)
+	assert(again.object == fs.object, "one family for a font and size")
+	-- a file of the addon's own the game has not read yet: the game's letters meanwhile, that file in place once it loads
+	local late = text()
+	ui:Font(late, 12, "", OWN, true)
+	m = late.object.members
+	assert(m.roman.file == STANDARD_TEXT_FONT and m.russian.file == CYR and not ui:FontLoads(OWN))
+	missing[OWN] = nil
+	assert(not ui:FontLoads(OWN), "not asked again at once")
+	clock = clock + 2
+	assert(ui:FontLoads(OWN) and m.roman.file == OWN and m.russian.file == OWN and m.korean.file ~= OWN)
+	-- a file not known to have Cyrillic leaves it to the game's
+	local latin = text()
+	ui:Font(latin, 12, "", "latin.ttf")
+	assert(latin.object.members.roman.file == "latin.ttf" and latin.object.members.russian.file == CYR)
+	-- a button's label: a font object of its own, its colour on every alphabet
+	local label = ui:FontObject(12, 1, 1, 1, .3)
+	assert(label ~= ui:FontObject(12, 1, 1, 1, .7) and label.members.russian.file == CYR)
+	assert(label.color[4] == .3 and label.members.russian.color[4] == .3)
+	-- a client without families: a file for everything, the game's where the asked one does not load
+	CreateFontFamily = nil
+	local plain = text()
+	missing["gone.ttf"] = true
+	assert(ui:Font(plain, 12, "", "gone.ttf") and plain.pinned == STANDARD_TEXT_FONT)
+	print("Fonts: every alphabet on an English client: ok")
+end
